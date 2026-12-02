@@ -2,6 +2,27 @@
 
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/) 格式。
 
+## [2026-12-02]
+
+### Changed
+- 本地工作区终态对齐 `~/github/<账号>/<仓库名>`：解散 `open-infra-ai/` 幻影并排工作区
+  （9 个重复克隆无独有分支/未推送内容，随 `third_party/` 一并清除，释放约 34 GB；
+  GGUF 模型文件迁 `holtwood-systems/models/` 保持各仓 `../models/` 复现命令有效，
+  工作区治理 changelog 归档 `_archive/open-infra-ai-workspace/`）；`ai-infra-radar` 归位个人号目录。
+- `race/`、`cannjudge/` 并入 `holtwood-arena/`：cannjudge 作为自含机级工作区整体迁移
+  （lane 结构与 ec_tools 软链不变），flagos 保持 ADR §10 分组容器例外。
+- 组织改名本地同步：`open-genomics` → `holtwood-genomics` 目录与 13 个 remote；
+  `career-prep`（个人号）、`tensortonic-solutions`（arena）、`JadeAI`（forks）本地归位；
+  本地目录名与仓库实名对齐（`ai-infra-serving-study-plan`、`repo-registry`、`stars-index`、
+  `repo-registry-private`、`chip-2026-task1-patientphex`、flagos 小写实名）。
+- 分支：个人号 4 个私有仓与 cuda-foundations、cpp-high-performance-guide、bitcal 完成
+  master→main（CI 分支触发同步修复，Pages 源与分支保护随迁）；**其余存量 master 遵照
+  ARCHITECTURE §10 不批量改名，维持现状**。此为先前一次性小范围执行，不构成批量改名先例。
+- `nano-vllm` 未入库的逻辑测试（567 行）抢救至 `holtwood-forks/nano-vllm` 的
+  `add-logic-tests` 补丁分支，符合 forks 补丁规则。
+- 备份归集 `~/github/_archive/`（bare 仓库、bundle、工作区档案），空壳目录清除；
+  多机器漂移的 17 个本地克隆完成 ff-only 同步，全量镜像 ahead/behind 归零。
+
 ## [2026-11-19]
 
 ### Changed

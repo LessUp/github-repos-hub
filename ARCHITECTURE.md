@@ -145,6 +145,13 @@ Pages 影响已处理：GitHub 只对仓库链接做 301，**project site URL �
   只生成 `cannjudge/`、`events/`、`organization/` 三棵语义树，旧的平铺别名已移除。
 - 例外：`holtwood-arena/flagos/` 是 FlagOS 系列的内部分组容器，具体仓库与路径由
   `arena-index/arena.yaml` 的 `local_dir` 定义；账号目录下不再平铺 `flagos-s2-*`。
+- 例外（2026-12-02）：`holtwood-arena/cannjudge/` 是 CANN 赛季的机级自含工作区
+  （lane 目录、`ledger`/`rankwatch`/`shared-infra`/`cann-ops-playbook` 以其内部名为准），
+  整体作为工作区对待，内部仓库不单独计入镜像清单。
+- 例外（2026-12-02）：`holtwood-systems/models/` 是 GGUF 模型共享目录（不入库），
+  各仓 README 以 `../models/` 相对路径引用；`holtwood-genomics/minibwa` 是
+  minibwa-rust pin 住的 C 参考副本（无 origin，故意不建仓）。
+- 备份与迁移遗物统一进 `~/github/_archive/`（2026-12-02 起），不散落账号目录。
 - 未版本控制的工作区属于**风险项**：2026-11 发现 `holtwood-arena/amd`（AMD AI League，160 MB、
   34 个源文件）从未 `git init`，已建为同名私有仓。新工作区应第一天就建仓。
 - **归档仓库仍需修文档时**（如组织改名导致的死链）：临时 `archived=false` → 推送 → 立即恢复
